@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Money Tools</title>
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+}
+.box {
+    background: #1e293b;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+input, button {
+    padding: 10px;
+    margin: 5px;
+    width: 90%;
+    border-radius: 5px;
+    border: none;
+}
+button {
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💰 Smart Money Website</h1>
+
+<div class="container">
+
+<!-- Calculator -->
+<div class="box">
+<h2>Calculator</h2>
+<input id="num1" type="number" placeholder="Enter number">
+<input id="num2" type="number" placeholder="Enter number">
+<button onclick="add()">Add</button>
+<button onclick="sub()">Subtract</button>
+<h3 id="calcResult"></h3>
+</div>
+
+<!-- SIP Calculator -->
+<div class="box">
+<h2>SIP Calculator</h2>
+<input id="sipAmount" type="number" placeholder="Monthly Investment">
+<input id="sipRate" type="number" placeholder="Interest %">
+<input id="sipTime" type="number" placeholder="Years">
+<button onclick="calculateSIP()">Calculate</button>
+<h3 id="sipResult"></h3>
+</div>
+
+<!-- Profit Calculator -->
+<div class="box">
+<h2>Profit Calculator</h2>
+<input id="buy" type="number" placeholder="Buy Price">
+<input id="sell" type="number" placeholder="Sell Price">
+<button onclick="profit()">Calculate</button>
+<h3 id="profitResult"></h3>
+</div>
+
+<!-- Stock Price -->
+<div class="box">
+<h2>Stock Price</h2>
+<input id="stock" placeholder="Enter stock (e.g. TCS)">
+<button onclick="getStock()">Check Price</button>
+<h3 id="stockResult"></h3>
+</div>
+
+</div>
+
+<script>
+// Calculator
+function add(){
+    let a = +num1.value;
+    let b = +num2.value;
+    calcResult.innerText = "Result: " + (a + b);
+}
+function sub(){
+    let a = +num1.value;
+    let b = +num2.value;
+    calcResult.innerText = "Result: " + (a - b);
+}
+
+// SIP Calculator
+function calculateSIP(){
+    let P = sipAmount.value;
+    let r = sipRate.value / 100 / 12;
+    let n = sipTime.value * 12;
+
+    let result = P * ((Math.pow(1+r,n) - 1) / r) * (1+r);
+    sipResult.innerText = "Total: ₹" + Math.round(result);
+}
+
+// Profit
+function profit(){
+    let buyP = buy.value;
+    let sellP = sell.value;
+    let p = sellP - buyP;
+    profitResult.innerText = "Profit: ₹" + p;
+}
+
+// Stock API (Demo free API)
+async function getStock(){
+    let name = stock.value;
+
+    try {
+        let res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${name}&vs_currencies=inr`);
+        let data = await res.json();
+
+        if(data[name]){
+            stockResult.innerText = "Price: ₹" + data[name].inr;
+        } else {
+            stockResult.innerText = "Not Found";
+        }
+    } catch {
+        stockResult.innerText = "Error fetching data";
+    }
+}
+</script>
+
+</body>
+  </html>
